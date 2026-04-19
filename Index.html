@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hafiz Haseeb Akram — SQA Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #080b12;
+  --bg2:      #0d1220;
+  --bg3:      #111827;
+  --gold:     #f0a500;
+  --gold2:    #ffd166;
+  --amber:    #ff8c42;
+  --ice:      #a8d8ea;
+  --text:     #e9ecf4;
+  --muted:    #5e6a82;
+  --muted2:   #8492a6;
+  --border:   rgba(240,165,0,0.13);
+  --border2:  rgba(168,216,234,0.1);
+  --card:     rgba(255,255,255,0.02);
+  --glow:     rgba(240,165,0,0.18);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Outfit',sans-serif;
+  font-size:15px;
+  line-height:1.7;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+
+/* ── ambient layers ── */
+.ambient{position:fixed;inset:0;pointer-events:none;z-index:0;}
+.ambient-1{
+  position:absolute;top:-20%;left:-10%;
+  width:60%;height:60%;
+  background:radial-gradient(ellipse,rgba(240,165,0,0.06) 0%,transparent 65%);
+}
+.ambient-2{
+  position:absolute;bottom:-20%;right:-10%;
+  width:55%;height:55%;
+  background:radial-gradient(ellipse,rgba(168,216,234,0.05) 0%,transparent 65%);
+}
+.ambient-3{
+  position:absolute;top:40%;left:30%;
+  width:40%;height:40%;
+  background:radial-gradient(ellipse,rgba(255,140,66,0.03) 0%,transparent 70%);
+}
+.grain{
+  position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  background-size:128px;
+}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1rem 3rem;
+  background:rgba(8,11,18,0.88);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:22px;letter-spacing:0.12em;
+  color:var(--gold);cursor:pointer;
+  text-shadow:0 0 24px rgba(240,165,0,0.4);
+}
+.nav-logo span{color:var(--muted);font-size:13px;font-family:'DM Mono',monospace;letter-spacing:0.06em;margin-left:6px;vertical-align:middle;}
+.nav-links{display:flex;gap:2rem;}
+.nav-links a{
+  font-family:'DM Mono',monospace;
+  font-size:11px;color:var(--muted2);text-decoration:none;
+  letter-spacing:0.1em;text-transform:uppercase;
+  transition:color .2s;cursor:pointer;background:none;border:none;padding:0;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--gold);}
+.nav-links a.active{text-shadow:0 0 12px rgba(240,165,0,0.5);}
+
+/* ── PAGES ── */
+.page{display:none;position:relative;z-index:1;}
+.page.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+.page.active{animation:fadeUp .45s cubic-bezier(.22,.68,0,1.2) both;}
+
+/* ── SHARED ── */
+.wrap{max-width:1020px;margin:0 auto;padding:5rem 3rem;}
+
+.sec-header{display:flex;align-items:center;gap:14px;margin-bottom:3rem;}
+.sec-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:36px;color:rgba(240,165,0,0.2);
+  line-height:1;letter-spacing:0.05em;
+}
+.sec-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:32px;letter-spacing:0.08em;
+  color:var(--text);line-height:1;
+}
+.sec-sub{font-size:13px;color:var(--muted2);margin-top:4px;font-family:'DM Mono',monospace;letter-spacing:0.04em;}
+.sec-rule{flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent);}
+
+/* ── BACK BTN ── */
+.back-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'DM Mono',monospace;font-size:11px;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--muted2);cursor:pointer;background:none;border:none;
+  padding:0;margin-bottom:3rem;transition:color .2s;
+}
+.back-btn .arr{color:var(--gold);font-size:16px;transition:transform .2s;}
+.back-btn:hover{color:var(--text);}
+.back-btn:hover .arr{transform:translateX(-5px);}
+
+/* ── HERO ── */
+.hero{max-width:1020px;margin:0 auto;padding:7rem 3rem 4rem;}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'DM Mono',monospace;font-size:11px;
+  color:var(--gold);letter-spacing:0.14em;text-transform:uppercase;
+  margin-bottom:2rem;
+}
+.hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--gold);box-shadow:0 0 10px var(--gold);}
+.hero-eyebrow::after{content:'';width:28px;height:1px;background:var(--gold);box-shadow:0 0 10px var(--gold);}
+
+.hero h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(3.5rem,8vw,7rem);
+  line-height:0.95;
+  letter-spacing:0.04em;
+  margin-bottom:1.75rem;
+  color:var(--text);
+}
+.hero h1 .outline{
+  color:transparent;
+  -webkit-text-stroke:1.5px var(--gold);
+  text-shadow:0 0 60px rgba(240,165,0,0.2);
+}
+.hero h1 .amber-fill{color:var(--gold2);}
+
+.hero-summary{
+  font-size:16px;color:var(--muted2);
+  max-width:540px;line-height:1.85;margin-bottom:3rem;
+  font-weight:300;
+}
+.hero-summary em{color:var(--gold2);font-style:normal;font-weight:500;}
+
+.hero-divider{width:100%;height:1px;background:linear-gradient(90deg,var(--border),transparent);margin-bottom:2.5rem;}
+
+.hero-meta{display:flex;flex-wrap:wrap;gap:2.5rem;margin-bottom:3rem;}
+.meta-item{display:flex;flex-direction:column;gap:5px;}
+.meta-label{
+  font-family:'DM Mono',monospace;font-size:9px;
+  color:var(--muted);letter-spacing:0.14em;text-transform:uppercase;
+}
+.meta-val{font-size:13px;color:var(--text);font-weight:400;}
+.meta-val a{color:var(--gold2);text-decoration:none;transition:text-shadow .2s;}
+.meta-val a:hover{text-shadow:0 0 14px rgba(255,209,102,0.6);}
+
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-gold{
+  font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;
+  padding:13px 30px;border-radius:2px;cursor:pointer;
+  border:1px solid var(--gold);background:rgba(240,165,0,0.08);color:var(--gold);
+  transition:all .2s;box-shadow:0 0 24px rgba(240,165,0,0.08),inset 0 0 20px rgba(240,165,0,0.04);
+}
+.btn-gold:hover{background:rgba(240,165,0,0.15);box-shadow:0 0 36px rgba(240,165,0,0.22);}
+.btn-ghost{
+  font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;
+  padding:13px 30px;border-radius:2px;cursor:pointer;
+  border:1px solid rgba(255,255,255,0.08);background:transparent;color:var(--muted2);transition:all .2s;
+}
+.btn-ghost:hover{border-color:rgba(255,255,255,0.2);color:var(--text);}
+
+/* hero status pill */
+.hero-status{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;
+  color:var(--muted2);margin-bottom:2.5rem;
+}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+
+/* ── ABOUT ── */
+.about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:4rem;align-items:start;}
+.about-text{color:var(--muted2);font-size:15px;line-height:1.9;font-weight:300;}
+.about-text p+p{margin-top:1.1rem;}
+.about-text strong{color:var(--text);font-weight:600;}
+.about-text .highlight{color:var(--gold2);font-weight:500;}
+
+.about-aside{display:flex;flex-direction:column;gap:20px;}
+.stat-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1px;background:var(--border);
+  border:1px solid var(--border);border-radius:3px;overflow:hidden;
+}
+.stat-cell{background:var(--bg2);padding:1.4rem;transition:background .2s;}
+.stat-cell:hover{background:rgba(240,165,0,0.04);}
+.stat-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2.6rem;color:var(--gold);
+  text-shadow:0 0 24px rgba(240,165,0,0.35);line-height:1;
+}
+.stat-lbl{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.4;font-family:'DM Mono',monospace;letter-spacing:0.04em;}
+
+.about-tools{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:3px;padding:1.25rem 1.5rem;
+}
+.about-tools-label{
+  font-family:'DM Mono',monospace;font-size:9px;
+  letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:0.85rem;
+}
+.tool-row{display:flex;flex-wrap:wrap;gap:6px;}
+.tool-chip{
+  font-family:'DM Mono',monospace;font-size:10px;
+  padding:3px 10px;border-radius:2px;
+  background:rgba(240,165,0,0.07);
+  border:1px solid rgba(240,165,0,0.18);
+  color:var(--muted2);letter-spacing:0.04em;
+}
+
+.about-values{display:flex;flex-direction:column;gap:10px;}
+.value-row{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:10px 14px;border-left:2px solid var(--gold);
+  background:rgba(240,165,0,0.03);border-radius:0 3px 3px 0;
+}
+.value-icon{color:var(--gold);font-size:12px;margin-top:2px;flex-shrink:0;}
+.value-text{font-size:13px;color:var(--muted2);line-height:1.5;}
+.value-text strong{color:var(--text);font-weight:500;}
+
+/* ── SKILLS ── */
+.skills-intro{font-size:14px;color:var(--muted2);margin-bottom:2.5rem;max-width:640px;line-height:1.8;font-weight:300;}
+.skills-flip-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));
+  gap:16px;margin-bottom:2.5rem;
+}
+.skill-flip-wrap{perspective:1000px;height:280px;cursor:pointer;}
+.skill-flip-inner{
+  position:relative;width:100%;height:100%;
+  transform-style:preserve-3d;
+  transition:transform .65s cubic-bezier(.22,.68,0,1.1);
+}
+.skill-flip-wrap.flipped .skill-flip-inner{transform:rotateY(180deg);}
+.skill-front,.skill-back{
+  position:absolute;inset:0;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:4px;padding:1.5rem;
+  border:1px solid var(--border);overflow:hidden;
+}
+.skill-front{background:var(--bg2);display:flex;flex-direction:column;position:relative;}
+.skill-front::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.skill-flip-wrap:hover .skill-front::after{opacity:1;}
+.skill-back{
+  background:var(--bg3);transform:rotateY(180deg);
+  border-color:rgba(240,165,0,0.22);
+  box-shadow:inset 0 0 40px rgba(240,165,0,0.03);
+  display:flex;flex-direction:column;
+}
+.skill-cat-icon{font-size:28px;margin-bottom:0.75rem;line-height:1;}
+.skill-cat{
+  font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.14em;
+  color:var(--gold);text-transform:uppercase;margin-bottom:0.5rem;
+}
+.skill-cat-desc{font-size:12px;color:var(--muted2);line-height:1.65;font-weight:300;}
+.skill-flip-hint{
+  font-family:'DM Mono',monospace;font-size:9px;color:var(--muted);
+  letter-spacing:0.1em;text-transform:uppercase;
+  margin-top:auto;display:flex;align-items:center;gap:5px;padding-top:10px;
+}
+.skill-flip-hint::after{content:'↺';font-size:13px;color:var(--gold);}
+.skill-back-title{
+  font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.14em;
+  color:var(--gold);text-transform:uppercase;margin-bottom:0.85rem;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.skill-back-close{color:var(--muted);font-size:9px;display:flex;align-items:center;gap:4px;}
+.skill-back-close::after{content:'↺';color:var(--gold);}
+.skill-tags{display:flex;flex-wrap:wrap;gap:6px;}
+.tag{
+  font-family:'DM Mono',monospace;font-size:10px;padding:3px 10px;
+  border-radius:2px;border:1px solid rgba(168,216,234,0.15);color:var(--muted2);
+  letter-spacing:0.04em;transition:all .15s;
+}
+.tag:hover{border-color:var(--ice);color:var(--ice);box-shadow:0 0 8px rgba(168,216,234,0.15);}
+.skills-proficiency{
+  background:var(--bg2);border:1px solid var(--border);border-radius:3px;padding:1.75rem 2rem;
+}
+.prof-title{
+  font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.14em;
+  color:var(--gold);text-transform:uppercase;margin-bottom:1.5rem;
+}
+.prof-row{display:flex;flex-direction:column;gap:12px;}
+.prof-item{display:flex;flex-direction:column;gap:6px;}
+.prof-label{display:flex;justify-content:space-between;}
+.prof-name{font-size:13px;color:var(--text);font-weight:400;}
+.prof-pct{font-family:'DM Mono',monospace;font-size:11px;color:var(--gold);}
+.prof-bar{height:3px;background:rgba(255,255,255,0.06);border-radius:2px;overflow:hidden;}
+.prof-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));box-shadow:0 0 8px rgba(240,165,0,0.4);}
+
+/* ── PROJECTS ── */
+.projects-intro{font-size:14px;color:var(--muted2);margin-bottom:2.5rem;max-width:600px;line-height:1.8;font-weight:300;}
+/* ── FLIP CARD SYSTEM ── */
+.projects-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));
+  gap:16px;
+}
+.flip-wrap{
+  perspective:1000px;
+  height:270px;cursor:pointer;
+}
+.flip-inner{
+  position:relative;width:100%;height:100%;
+  transform-style:preserve-3d;
+  transition:transform .65s cubic-bezier(.22,.68,0,1.1);
+}
+.flip-wrap.flipped .flip-inner{transform:rotateY(180deg);}
+
+.flip-front,.flip-back{
+  position:absolute;inset:0;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:4px;padding:1.5rem;
+  border:1px solid var(--border);
+  overflow:hidden;
+}
+.flip-front{
+  background:var(--bg2);
+  display:flex;flex-direction:column;
+}
+.flip-front::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(240,165,0,0),transparent);
+  transition:background .3s;
+}
+.flip-wrap:hover .flip-front::before{
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.flip-back{
+  background:var(--bg3);
+  transform:rotateY(180deg);
+  display:flex;flex-direction:column;
+  border-color:rgba(240,165,0,0.25);
+  box-shadow:inset 0 0 40px rgba(240,165,0,0.03);
+}
+.flip-hint{
+  font-family:'DM Mono',monospace;font-size:9px;
+  color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;
+  margin-top:auto;display:flex;align-items:center;gap:5px;
+  transition:color .2s;
+}
+.flip-hint::after{content:'↺';font-size:13px;color:var(--gold);}
+.flip-wrap:hover .flip-hint{color:var(--muted2);}
+
+.proj-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px;}
+.proj-name{font-size:15px;font-weight:600;color:var(--text);}
+.proj-badges{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;}
+.proj-badge{
+  font-family:'DM Mono',monospace;font-size:9px;font-weight:500;
+  padding:2px 8px;border-radius:2px;letter-spacing:0.06em;
+  text-transform:uppercase;white-space:nowrap;
+}
+.bw{background:rgba(168,216,234,0.08);color:var(--ice);border:1px solid rgba(168,216,234,0.2);}
+.bm{background:rgba(255,140,66,0.08);color:var(--amber);border:1px solid rgba(255,140,66,0.2);}
+.be{background:rgba(240,165,0,0.08);color:var(--gold2);border:1px solid rgba(240,165,0,0.2);}
+.proj-type{
+  font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);
+  margin-bottom:0.6rem;letter-spacing:0.04em;
+}
+.proj-desc{font-size:12px;color:var(--muted2);line-height:1.7;font-weight:300;}
+
+/* Back face content */
+.back-header{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  margin-bottom:0.75rem;
+}
+.back-name{font-size:14px;font-weight:700;color:var(--gold2);}
+.back-close{
+  font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);
+  letter-spacing:0.1em;display:flex;align-items:center;gap:4px;
+}
+.back-close::after{content:'↺';color:var(--gold);font-size:12px;}
+.back-section-label{
+  font-family:'DM Mono',monospace;font-size:9px;
+  letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:5px;margin-top:10px;
+}
+.back-section-label:first-of-type{margin-top:0;}
+.back-about{font-size:11.5px;color:var(--muted2);line-height:1.65;font-weight:300;}
+.back-tests{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px;}
+.back-tag{
+  font-family:'DM Mono',monospace;font-size:9px;
+  padding:2px 8px;border-radius:2px;
+  background:rgba(240,165,0,0.07);
+  border:1px solid rgba(240,165,0,0.2);
+  color:var(--muted2);letter-spacing:0.04em;
+}
+
+/* ── EXPERIENCE ── */
+.exp-intro{font-size:14px;color:var(--muted2);margin-bottom:2.5rem;max-width:600px;line-height:1.8;font-weight:300;}
+.exp-list{display:flex;flex-direction:column;}
+.exp-row{
+  display:grid;grid-template-columns:200px 1fr;gap:3rem;
+  padding:2.5rem 0;border-bottom:1px solid var(--border);
+}
+.exp-row:first-child{border-top:1px solid var(--border);}
+.exp-date{
+  font-family:'DM Mono',monospace;font-size:11px;
+  color:var(--muted);line-height:1.6;
+}
+.exp-company{font-size:13px;font-weight:600;color:var(--text);margin-top:6px;}
+.exp-loc{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);margin-top:3px;letter-spacing:0.04em;}
+.exp-status{
+  display:inline-flex;align-items:center;gap:5px;
+  margin-top:10px;font-family:'DM Mono',monospace;font-size:9px;
+  letter-spacing:0.1em;text-transform:uppercase;padding:4px 10px;border-radius:2px;
+  background:rgba(34,197,94,0.08);color:#22c55e;border:1px solid rgba(34,197,94,0.2);
+}
+.exp-status::before{content:'';width:5px;height:5px;border-radius:50%;background:#22c55e;box-shadow:0 0 6px #22c55e;animation:pulse 2s infinite;}
+.exp-right{}
+.exp-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:26px;letter-spacing:0.06em;color:var(--text);margin-bottom:1rem;
+}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.exp-bullets li{
+  font-size:13px;color:var(--muted2);line-height:1.7;
+  padding-left:18px;position:relative;font-weight:300;
+}
+.exp-bullets li::before{content:'▸';position:absolute;left:0;color:var(--gold);font-size:10px;top:4px;}
+
+/* ── EDUCATION ── */
+.exp-flip-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));
+  gap:16px;margin-bottom:2rem;
+}
+.exp-flip-wrap{perspective:1000px;height:380px;cursor:pointer;}
+.exp-flip-inner{
+  position:relative;width:100%;height:100%;
+  transform-style:preserve-3d;
+  transition:transform .65s cubic-bezier(.22,.68,0,1.1);
+}
+.exp-flip-wrap.flipped .exp-flip-inner{transform:rotateY(180deg);}
+.exp-front,.exp-back{
+  position:absolute;inset:0;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:4px;padding:1.5rem;
+  border:1px solid var(--border);overflow:hidden;
+}
+.exp-front{background:var(--bg2);display:flex;flex-direction:column;position:relative;}
+.exp-front::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.exp-flip-wrap:hover .exp-front::after{opacity:1;}
+.exp-back{
+  background:var(--bg3);transform:rotateY(180deg);
+  border-color:rgba(240,165,0,0.22);
+  box-shadow:inset 0 0 40px rgba(240,165,0,0.03);
+  display:flex;flex-direction:column;gap:8px;
+}
+.exp-card-icon{font-size:24px;margin-bottom:6px;line-height:1;}
+.exp-card-role{font-size:16px;font-weight:700;color:var(--text);margin-bottom:2px;}
+.exp-card-company{font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:0.08em;margin-bottom:4px;}
+.exp-card-period{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.06em;}
+.exp-card-desc{font-size:12px;color:var(--muted2);line-height:1.65;font-weight:300;margin-top:6px;}
+.exp-card-status{
+  display:inline-flex;align-items:center;gap:5px;margin-top:auto;
+  font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.1em;
+  text-transform:uppercase;padding:3px 8px;border-radius:2px;
+  background:rgba(34,197,94,0.08);color:#22c55e;border:1px solid rgba(34,197,94,0.2);
+  width:fit-content;
+}
+.exp-card-status::before{content:'';width:5px;height:5px;border-radius:50%;background:#22c55e;box-shadow:0 0 6px #22c55e;animation:pulse 2s infinite;}
+.exp-flip-hint{
+  font-family:'DM Mono',monospace;font-size:9px;color:var(--muted);
+  letter-spacing:0.1em;text-transform:uppercase;
+  margin-top:auto;display:flex;align-items:center;gap:5px;
+}
+.exp-flip-hint::after{content:'↺';font-size:13px;color:var(--gold);}
+.exp-back-label{
+  font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.12em;
+  color:var(--gold);text-transform:uppercase;margin-bottom:2px;
+}
+.exp-back-val{font-size:12px;color:var(--text);font-weight:400;}
+.exp-back-val a{color:var(--gold2);text-decoration:none;}
+.exp-back-val a:hover{text-shadow:0 0 10px rgba(255,209,102,0.5);}
+.exp-back-desc{font-size:11.5px;color:var(--muted2);line-height:1.65;font-weight:300;}
+.exp-back-close{font-family:'DM Mono',monospace;font-size:9px;color:var(--muted);display:flex;align-items:center;gap:4px;margin-left:auto;}
+.exp-back-close::after{content:'↺';color:var(--gold);}
+.exp-back-header{display:flex;justify-content:space-between;align-items:center;}
+.exp-back-name{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.12em;color:var(--gold);text-transform:uppercase;}
+.edu-section{margin-top:4rem;}
+.edu-card{
+  background:var(--bg2);border:1px solid var(--border);border-radius:3px;
+  padding:2rem 2.5rem;display:grid;grid-template-columns:1fr auto;
+  gap:2rem;align-items:center;position:relative;overflow:hidden;
+}
+.edu-card::after{
+  content:'BSc';font-family:'Bebas Neue',sans-serif;
+  font-size:8rem;color:rgba(240,165,0,0.04);
+  position:absolute;right:2rem;top:50%;transform:translateY(-50%);
+  line-height:1;letter-spacing:0.05em;pointer-events:none;
+}
+.edu-deg{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:22px;letter-spacing:0.06em;color:var(--text);margin-bottom:4px;
+}
+.edu-uni{font-size:13px;color:var(--muted2);}
+.edu-date{
+  font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);
+  text-align:right;white-space:nowrap;
+}
+
+/* ── CONTACT ── */
+.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
+.contact-headline{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2rem,4vw,3.5rem);
+  letter-spacing:0.04em;color:var(--text);line-height:1;margin-bottom:1.25rem;
+}
+.contact-headline .gold{color:var(--gold);text-shadow:0 0 28px rgba(240,165,0,0.35);}
+.contact-sub{font-size:14px;color:var(--muted2);line-height:1.85;margin-bottom:2rem;font-weight:300;}
+.contact-details{display:flex;flex-direction:column;gap:16px;margin-bottom:2rem;}
+.contact-detail-item{display:flex;flex-direction:column;gap:4px;}
+.contact-detail-label{
+  font-family:'DM Mono',monospace;font-size:9px;
+  letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);
+}
+.contact-detail-val{font-size:13px;color:var(--text);}
+.contact-detail-val a{color:var(--gold2);text-decoration:none;}
+.contact-detail-val a:hover{text-shadow:0 0 12px rgba(255,209,102,0.5);}
+.social-links{display:flex;gap:10px;flex-wrap:wrap;}
+.social-link{
+  font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;
+  text-transform:uppercase;padding:10px 18px;border-radius:2px;text-decoration:none;
+  color:var(--muted2);border:1px solid rgba(255,255,255,0.08);transition:all .2s;
+}
+.social-link:hover{color:var(--gold);border-color:rgba(240,165,0,0.3);}
+
+.contact-form{display:flex;flex-direction:column;gap:18px;}
+.form-group{display:flex;flex-direction:column;gap:7px;}
+.form-label{
+  font-family:'DM Mono',monospace;font-size:9px;
+  letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);
+}
+.form-input,.form-textarea,.form-select{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:2px;padding:12px 16px;color:var(--text);
+  font-family:'Outfit',sans-serif;font-size:14px;font-weight:300;
+  transition:border-color .2s,box-shadow .2s;outline:none;width:100%;
+}
+.form-input:focus,.form-textarea:focus,.form-select:focus{
+  border-color:rgba(240,165,0,0.4);
+  box-shadow:0 0 18px rgba(240,165,0,0.08);
+}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--muted);}
+.form-textarea{resize:vertical;min-height:130px;}
+.form-select option{background:var(--bg2);color:var(--text);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.btn-submit{
+  font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;
+  text-transform:uppercase;padding:14px 32px;border-radius:2px;cursor:pointer;
+  border:1px solid var(--gold);background:rgba(240,165,0,0.08);color:var(--gold);
+  transition:all .2s;align-self:flex-start;
+  box-shadow:0 0 20px rgba(240,165,0,0.06);
+}
+.btn-submit:hover{background:rgba(240,165,0,0.16);box-shadow:0 0 32px rgba(240,165,0,0.2);}
+.btn-submit:disabled{opacity:.45;cursor:not-allowed;}
+.form-success{
+  display:none;padding:14px 18px;border-radius:2px;
+  border:1px solid rgba(34,197,94,0.3);background:rgba(34,197,94,0.06);
+  font-family:'DM Mono',monospace;font-size:11px;color:#4ade80;letter-spacing:0.04em;
+}
+.form-success.show{display:block;}
+
+/* ── FOOTER ── */
+footer{
+  text-align:center;padding:2rem;
+  font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);
+  border-top:1px solid var(--border);letter-spacing:0.08em;
+  position:relative;z-index:1;
+}
+
+/* ══════════════════════════════════
+   ANIMATIONS
+══════════════════════════════════ */
+
+/* Page transition */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(28px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.page.active{animation:fadeUp .5s cubic-bezier(.22,.68,0,1.1) both;}
+
+/* Hero text stagger */
+.hero-eyebrow{animation:fadeUp .6s .05s ease both;opacity:0;}
+.hero h1{animation:fadeUp .7s .15s ease both;opacity:0;}
+.hero-status{animation:fadeUp .6s .25s ease both;opacity:0;}
+.hero-summary{animation:fadeUp .6s .35s ease both;opacity:0;}
+.hero-divider{animation:fadeUp .5s .42s ease both;opacity:0;}
+.hero-meta{animation:fadeUp .6s .48s ease both;opacity:0;}
+.hero-btns{animation:fadeUp .6s .56s ease both;opacity:0;}
+
+/* Only animate hero elements when home page is active */
+#page-home:not(.active) .hero-eyebrow,
+#page-home:not(.active) .hero h1,
+#page-home:not(.active) .hero-status,
+#page-home:not(.active) .hero-summary,
+#page-home:not(.active) .hero-divider,
+#page-home:not(.active) .hero-meta,
+#page-home:not(.active) .hero-btns{animation:none;opacity:1;}
+
+/* Glowing cursor trail on hero h1 */
+.hero h1{position:relative;}
+
+/* Animated underline on nav links */
+.nav-links a{position:relative;}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;
+  background:var(--gold);box-shadow:0 0 8px var(--gold);
+  transition:width .3s ease;
+}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+
+/* Stat cells count-up shimmer */
+@keyframes shimmer{
+  0%{background-position:-200% 0;}
+  100%{background-position:200% 0;}
+}
+
+/* Floating ambient orbs */
+@keyframes float1{
+  0%,100%{transform:translate(0,0) scale(1);}
+  33%{transform:translate(3%,4%) scale(1.04);}
+  66%{transform:translate(-2%,2%) scale(0.97);}
+}
+@keyframes float2{
+  0%,100%{transform:translate(0,0) scale(1);}
+  40%{transform:translate(-4%,-3%) scale(1.06);}
+  70%{transform:translate(2%,-1%) scale(0.95);}
+}
+@keyframes float3{
+  0%,100%{transform:translate(0,0);}
+  50%{transform:translate(-2%,3%);}
+}
+.ambient-1{animation:float1 14s ease-in-out infinite;}
+.ambient-2{animation:float2 18s ease-in-out infinite;}
+.ambient-3{animation:float3 22s ease-in-out infinite;}
+
+/* Flip card hover lift */
+.flip-wrap{
+  transition:transform .25s cubic-bezier(.22,.68,0,1.2), box-shadow .25s;
+}
+.flip-wrap:hover{
+  transform:translateY(-4px);
+  box-shadow:0 16px 40px rgba(0,0,0,0.4), 0 0 24px rgba(240,165,0,0.07);
+}
+
+/* Skill tag pop */
+.tag{
+  transition:all .18s cubic-bezier(.22,.68,0,1.4);
+}
+.tag:hover{
+  transform:scale(1.08) translateY(-1px);
+  border-color:var(--ice);color:var(--ice);
+  box-shadow:0 0 10px rgba(168,216,234,0.2);
+}
+
+/* Tool chip hover */
+.tool-chip{
+  transition:all .18s cubic-bezier(.22,.68,0,1.4);cursor:default;
+}
+.tool-chip:hover{
+  background:rgba(240,165,0,0.15);
+  border-color:rgba(240,165,0,0.4);
+  color:var(--gold2);
+  transform:scale(1.06);
+}
+
+/* Value row reveal */
+.value-row{
+  transition:border-color .2s, background .2s, transform .2s;
+}
+.value-row:hover{
+  background:rgba(240,165,0,0.06);
+  transform:translateX(4px);
+}
+
+/* Stat cell shimmer on hover */
+.stat-cell{
+  transition:background .25s;position:relative;overflow:hidden;
+}
+.stat-cell::after{
+  content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(240,165,0,0.06),transparent);
+  transition:none;
+}
+.stat-cell:hover::after{
+  animation:sweepShimmer .5s ease forwards;
+}
+@keyframes sweepShimmer{
+  from{left:-60%;}to{left:140%;}
+}
+
+/* Proficiency bar animated fill */
+.prof-fill{
+  width:0 !important;
+  transition:width 1.2s cubic-bezier(.22,.68,0,1) !important;
+}
+.skills-bars-animated .prof-fill{
+  width:var(--target-w) !important;
+}
+
+/* Back button */
+.back-btn{transition:color .2s, gap .2s;}
+.back-btn:hover{gap:12px;}
+
+/* Button press */
+.btn-gold,.btn-ghost,.btn-submit,.social-link{
+  transition:all .2s;
+}
+.btn-gold:active,.btn-ghost:active,.btn-submit:active{
+  transform:scale(0.97);
+}
+
+/* Nav logo flicker */
+@keyframes flicker{
+  0%,100%{text-shadow:0 0 24px rgba(240,165,0,0.4);}
+  92%{text-shadow:0 0 24px rgba(240,165,0,0.4);}
+  93%{text-shadow:0 0 4px rgba(240,165,0,0.1);}
+  94%{text-shadow:0 0 24px rgba(240,165,0,0.5);}
+  95%{text-shadow:0 0 8px rgba(240,165,0,0.2);}
+  96%{text-shadow:0 0 28px rgba(240,165,0,0.5);}
+}
+.nav-logo{animation:flicker 8s infinite;}
+
+/* Scroll-in for inner page sections */
+@keyframes slideInLeft{
+  from{opacity:0;transform:translateX(-20px);}
+  to{opacity:1;transform:translateX(0);}
+}
+.sec-header{animation:slideInLeft .5s .1s ease both;opacity:0;}
+.page.active .sec-header{animation:slideInLeft .5s .1s ease both;}
+
+/* Hero title letter shimmer */
+@keyframes goldShift{
+  0%{text-shadow:0 0 60px rgba(240,165,0,0.2);}
+  50%{text-shadow:0 0 80px rgba(255,209,102,0.35),0 0 20px rgba(255,140,66,0.2);}
+  100%{text-shadow:0 0 60px rgba(240,165,0,0.2);}
+}
+.hero h1 .outline{animation:goldShift 4s ease-in-out infinite;}
+
+/* Form input focus glow */
+.form-input,.form-textarea,.form-select{
+  transition:border-color .25s, box-shadow .25s, transform .15s;
+}
+.form-input:focus,.form-textarea:focus,.form-select:focus{
+  transform:translateY(-1px);
+  border-color:rgba(240,165,0,0.45);
+  box-shadow:0 0 20px rgba(240,165,0,0.1), 0 4px 16px rgba(0,0,0,0.2);
+}
+
+/* Exp bullet hover */
+.exp-bullets li{transition:color .2s,padding-left .2s;}
+.exp-bullets li:hover{color:var(--text);padding-left:24px;}
+
+/* Section number pulse on hover */
+.sec-num{
+  transition:color .2s, text-shadow .2s;
+}
+.sec-header:hover .sec-num{
+  color:rgba(240,165,0,0.5);
+  text-shadow:0 0 30px rgba(240,165,0,0.2);
+}
+
+/* Gold divider slide-in */
+@keyframes growWidth{from{width:0;}to{width:100%;}}
+.hero-divider{animation:growWidth .8s .42s ease both;}
+
+/* Contact detail hover */
+.contact-detail-item{transition:transform .2s;}
+.contact-detail-item:hover{transform:translateX(4px);}
+
+/* Edu card hover */
+.edu-card{transition:border-color .25s, box-shadow .25s;}
+.edu-card:hover{
+  border-color:rgba(240,165,0,0.3);
+  box-shadow:0 0 30px rgba(240,165,0,0.06);
+}
+
+/* RESPONSIVE ── */
+@media(max-width:760px){
+  nav{padding:1rem 1.5rem;}
+  .nav-links{gap:1rem;}
+  .wrap,.hero{padding-left:1.5rem;padding-right:1.5rem;}
+  .hero{padding-top:4rem;}
+  .hero h1{font-size:3.5rem;}
+  .about-grid,.exp-row,.edu-card,.contact-layout{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="ambient"><div class="ambient-1"></div><div class="ambient-2"></div><div class="ambient-3"></div></div>
+<div class="grain"></div>
+
+<nav>
+  <span class="nav-logo" onclick="showPage('home')">HHA<span>// SQA ENGINEER</span></span>
+  <div class="nav-links">
+    <a onclick="showPage('about')" id="nav-about">About</a>
+    <a onclick="showPage('skills')" id="nav-skills">Skills</a>
+    <a onclick="showPage('projects')" id="nav-projects">Projects</a>
+    <a onclick="showPage('experience')" id="nav-experience">Experience</a>
+    <a onclick="showPage('contact')" id="nav-contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ═══════════ HOME ═══════════ -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-eyebrow">SQA Engineer &mdash; Lahore, Pakistan</div>
+    <h1>
+      QUALITY<br>
+      IS NOT AN <span class="outline">ACT</span><br>
+      IT'S A <span class="amber-fill">HABIT.</span>
+    </h1>
+    <div class="hero-status">
+      <span class="status-dot"></span>
+      Available for new opportunities
+    </div>
+    <p class="hero-summary">
+      Detail-oriented Manual SQA Engineer with <em>2.5+ years of experience</em> across SDLC, business requirements, and specifications. I build rigorous test plans, track down elusive bugs, and work closely with development teams to ship software users can <em>truly trust</em>.
+    </p>
+    <div class="hero-divider"></div>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <span class="meta-label">Email</span>
+        <span class="meta-val"><a href="mailto:haseebakram97@gmail.com">haseebakram97@gmail.com</a></span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Phone</span>
+        <span class="meta-val">03017203414</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Location</span>
+        <span class="meta-val">Lahore, Punjab, Pakistan</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Profiles</span>
+        <span class="meta-val">
+          <a href="https://www.linkedin.com/in/hafiz-haseeb-akram-144087175" target="_blank">LinkedIn</a>
+          &nbsp;·&nbsp;
+          <a href="https://github.com/Haseeb-Akram-SQA" target="_blank">GitHub</a>
+        </span>
+      </div>
+    </div>
+    <div class="hero-btns">
+      <button class="btn-gold" onclick="showPage('projects')">View Projects</button>
+      <button class="btn-ghost" onclick="showPage('contact')">Get in Touch</button>
+      <a class="btn-ghost" href="https://drive.google.com/file/d/1M40jjNwZA05x0c3dv_SxK3AGE9M3yfbL/view?usp=drive_link" target="_blank" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;">Download CV ↓</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ ABOUT ═══════════ -->
+<div class="page" id="page-about">
+  <div class="wrap">
+    <button class="back-btn" onclick="showPage('home')"><span class="arr">←</span> Back to Home</button>
+    <div class="sec-header">
+      <span class="sec-num">01</span>
+      <div><div class="sec-title">About Me</div><div class="sec-sub">Who I am &amp; what drives me</div></div>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="about-grid">
+      <div>
+        <div class="about-text">
+          <p>I'm an SQA Engineer who takes quality <strong>personally</strong>. From the moment requirements land on my desk, I'm already thinking about edge cases, failure scenarios, and what could go wrong — so users never have to find out.</p>
+          <p>My work spans <strong>functional, regression, cross-browser, API, and UAT testing</strong> across a wide portfolio of web and mobile products. I'm equally comfortable writing structured test plans and diving into exploratory testing to uncover the unexpected.</p>
+          <p>In every Agile sprint, I collaborate closely with developers and product teams to maintain a shared standard of excellence — catching issues early, communicating clearly, and helping the team <strong>ship with confidence</strong>.</p>
+          <p>I've worked across <span class="highlight">healthcare platforms, AI tools, crypto apps, workforce management systems, and e-commerce platforms</span> — bringing the same rigour to every domain.</p>
+        </div>
+        <br>
+        <div class="about-values">
+          <div class="value-row"><span class="value-icon">▸</span><span class="value-text"><strong>Precision first.</strong> Every bug reported has clear steps, severity, and context.</span></div>
+          <div class="value-row"><span class="value-icon">▸</span><span class="value-text"><strong>Collaborative mindset.</strong> Quality is a team sport — I work with devs, not against them.</span></div>
+          <div class="value-row"><span class="value-icon">▸</span><span class="value-text"><strong>Continuous learner.</strong> Always keeping up with the latest testing tools and methodologies.</span></div>
+          <div class="value-row"><span class="value-icon">▸</span><span class="value-text"><strong>User advocate.</strong> I test from the user's perspective, not just the spec sheet.</span></div>
+        </div>
+      </div>
+      <div class="about-aside">
+        <div class="stat-grid">
+          <div class="stat-cell"><div class="stat-num">2.5+</div><div class="stat-lbl">Years experience</div></div>
+          <div class="stat-cell"><div class="stat-num">16</div><div class="stat-lbl">Projects tested</div></div>
+          <div class="stat-cell"><div class="stat-num">10+</div><div class="stat-lbl">Testing types</div></div>
+          <div class="stat-cell"><div class="stat-num">7+</div><div class="stat-lbl">Tools mastered</div></div>
+        </div>
+        <div class="about-tools">
+          <div class="about-tools-label">Preferred daily tools</div>
+          <div class="tool-row">
+            <span class="tool-chip">GitLab</span>
+            <span class="tool-chip">Postman</span>
+            <span class="tool-chip">Jira</span>
+            <span class="tool-chip">Cypress</span>
+            <span class="tool-chip">JMeter</span>
+            <span class="tool-chip">ClickUp</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ SKILLS ═══════════ -->
+<div class="page" id="page-skills">
+  <div class="wrap">
+    <button class="back-btn" onclick="showPage('home')"><span class="arr">←</span> Back to Home</button>
+    <div class="sec-header">
+      <span class="sec-num">02</span>
+      <div><div class="sec-title">Skills</div><div class="sec-sub">Tools, methods &amp; disciplines</div></div>
+      <div class="sec-rule"></div>
+    </div>
+    <p class="skills-intro">A well-rounded QA skill set built through real-world experience across web, mobile, API, and performance testing — combined with strong documentation, defect management, and Agile collaboration practices. Click any card to explore the full list.</p>
+    <div class="skills-flip-grid">
+
+      <!-- Testing Types -->
+      <div class="skill-flip-wrap" onclick="this.classList.toggle('flipped')">
+        <div class="skill-flip-inner">
+          <div class="skill-front">
+            <div class="skill-cat-icon">🧪</div>
+            <div class="skill-cat">Testing Types</div>
+            <div class="skill-cat-desc">13 testing disciplines practiced across web, mobile, API, and performance domains throughout the SDLC.</div>
+            <div class="skill-flip-hint">Click to see all types</div>
+          </div>
+          <div class="skill-back">
+            <div class="skill-back-title">Testing Types <span class="skill-back-close">flip back</span></div>
+            <div class="skill-tags">
+              <span class="tag">Functional Testing</span>
+              <span class="tag">Non-Functional Testing</span>
+              <span class="tag">Manual Testing</span>
+              <span class="tag">Automation Testing</span>
+              <span class="tag">Regression Testing</span>
+              <span class="tag">Smoke Testing</span>
+              <span class="tag">Sanity Testing</span>
+              <span class="tag">Integration Testing</span>
+              <span class="tag">System Testing</span>
+              <span class="tag">UAT</span>
+              <span class="tag">API Testing</span>
+              <span class="tag">UI Testing</span>
+              <span class="tag">Cross-browser Testing</span>
+              <span class="tag">Cross-platform Testing</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Methodologies -->
+      <div class="skill-flip-wrap" onclick="this.classList.toggle('flipped')">
+        <div class="skill-flip-inner">
+          <div class="skill-front">
+            <div class="skill-cat-icon">⚙️</div>
+            <div class="skill-cat">Methodologies</div>
+            <div class="skill-cat-desc">Flexible approach across Agile, Waterfall, and hybrid methodologies — adapting to the team's workflow and project needs.</div>
+            <div class="skill-flip-hint">Click to see all methods</div>
+          </div>
+          <div class="skill-back">
+            <div class="skill-back-title">Methodologies <span class="skill-back-close">flip back</span></div>
+            <div class="skill-tags">
+              <span class="tag">Agile &amp; Scrum</span>
+              <span class="tag">Waterfall</span>
+              <span class="tag">Manual Testing</span>
+              <span class="tag">Automation Testing</span>
+              <span class="tag">Black-box Testing</span>
+              <span class="tag">White-box Testing</span>
+              <span class="tag">Regression Testing</span>
+              <span class="tag">Smoke Testing</span>
+              <span class="tag">SDLC</span>
+              <span class="tag">STLC</span>
+              <span class="tag">BDD</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Core Competencies -->
+      <div class="skill-flip-wrap" onclick="this.classList.toggle('flipped')">
+        <div class="skill-flip-inner">
+          <div class="skill-front">
+            <div class="skill-cat-icon">🎯</div>
+            <div class="skill-cat">Core Competencies</div>
+            <div class="skill-cat-desc">Strong analytical mindset paired with precise communication, detailed test design, and cross-team collaboration skills.</div>
+            <div class="skill-flip-hint">Click to see competencies</div>
+          </div>
+          <div class="skill-back">
+            <div class="skill-back-title">Core Competencies <span class="skill-back-close">flip back</span></div>
+            <div class="skill-tags">
+              <span class="tag">Analytical Thinking</span>
+              <span class="tag">Problem Solving</span>
+              <span class="tag">Attention to Detail</span>
+              <span class="tag">Test Case Design</span>
+              <span class="tag">Test Execution</span>
+              <span class="tag">Bug Identification</span>
+              <span class="tag">Bug Reporting</span>
+              <span class="tag">Communication</span>
+              <span class="tag">Teamwork</span>
+              <span class="tag">SDLC Understanding</span>
+              <span class="tag">STLC Understanding</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tools & Platforms -->
+      <div class="skill-flip-wrap" onclick="this.classList.toggle('flipped')">
+        <div class="skill-flip-inner">
+          <div class="skill-front">
+            <div class="skill-cat-icon">🛠️</div>
+            <div class="skill-cat">Tools &amp; Platforms</div>
+            <div class="skill-cat-desc">Hands-on experience with industry-standard test management, automation, bug tracking, CI/CD, and API testing tools.</div>
+            <div class="skill-flip-hint">Click to see all tools</div>
+          </div>
+          <div class="skill-back">
+            <div class="skill-back-title">Tools &amp; Platforms <span class="skill-back-close">flip back</span></div>
+            <div class="skill-tags">
+              <span class="tag">JIRA</span>
+              <span class="tag">TestRail</span>
+              <span class="tag">Cypress</span>
+              <span class="tag">Appium</span>
+              <span class="tag">Postman</span>
+              <span class="tag">YouTrack</span>
+              <span class="tag">Azure DevOps</span>
+              <span class="tag">Trello</span>
+              <span class="tag">Asana</span>
+              <span class="tag">ClickUp</span>
+              <span class="tag">GitHub Issues</span>
+              <span class="tag">GitLab Issues</span>
+              <span class="tag">Open Project</span>
+              <span class="tag">Notion</span>
+              <span class="tag">Jenkins</span>
+              <span class="tag">GitHub Actions</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="skills-proficiency">
+      <div class="prof-title">Proficiency levels</div>
+      <div class="prof-row">
+        <div class="prof-item">
+          <div class="prof-label"><span class="prof-name">Manual Testing</span><span class="prof-pct">95%</span></div>
+          <div class="prof-bar"><div class="prof-fill" style="width:95%"></div></div>
+        </div>
+        <div class="prof-item">
+          <div class="prof-label"><span class="prof-name">API Testing (Postman)</span><span class="prof-pct">85%</span></div>
+          <div class="prof-bar"><div class="prof-fill" style="width:85%"></div></div>
+        </div>
+        <div class="prof-item">
+          <div class="prof-label"><span class="prof-name">Test Planning &amp; Documentation</span><span class="prof-pct">90%</span></div>
+          <div class="prof-bar"><div class="prof-fill" style="width:90%"></div></div>
+        </div>
+        <div class="prof-item">
+          <div class="prof-label"><span class="prof-name">Defect Management (GitLab/Jira)</span><span class="prof-pct">88%</span></div>
+          <div class="prof-bar"><div class="prof-fill" style="width:88%"></div></div>
+        </div>
+        <div class="prof-item">
+          <div class="prof-label"><span class="prof-name">Test Automation (Cypress)</span><span class="prof-pct">65%</span></div>
+          <div class="prof-bar"><div class="prof-fill" style="width:65%"></div></div>
+        </div>
+        <div class="prof-item">
+          <div class="prof-label"><span class="prof-name">Performance Testing (JMeter)</span><span class="prof-pct">72%</span></div>
+          <div class="prof-bar"><div class="prof-fill" style="width:72%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ PROJECTS ═══════════ -->
+<div class="page" id="page-projects">
+  <div class="wrap">
+    <button class="back-btn" onclick="showPage('home')"><span class="arr">←</span> Back to Home</button>
+    <div class="sec-header">
+      <span class="sec-num">03</span>
+      <div><div class="sec-title">Projects</div><div class="sec-sub">16 products tested across web, mobile &amp; extensions</div></div>
+      <div class="sec-rule"></div>
+    </div>
+    <p class="projects-intro">A cross-industry portfolio spanning healthcare, AI, fintech, events, workforce management, and more — tested across web browsers, Android, iOS, and desktop extensions.</p>
+    <div class="projects-grid">
+
+      <div class="flip-wrap" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="proj-top"><span class="proj-name">MightyOcto</span><div class="proj-badges"><span class="proj-badge bw">Web</span></div></div>
+            <div class="proj-type">AI documentation platform</div>
+            <p class="proj-desc">An AI-powered platform creating connected knowledge ecosystems with section-level security, AI writing assistance, and smart approval workflows.</p>
+            <div class="flip-hint">Click to see testing details</div>
+          </div>
+          <div class="flip-back">
+            <div class="back-header"><span class="back-name">MightyOcto</span><span class="back-close">flip back</span></div>
+            <div class="back-section-label">About the product</div>
+            <div class="back-about">AI documentation tool that helps teams create living, connected knowledge bases with granular access controls and workflow automation.</div>
+            <div class="back-section-label">Testing performed</div>
+            <div class="back-tests"><span class="back-tag">Functional</span><span class="back-tag">Regression</span><span class="back-tag">Smoke</span><span class="back-tag">UAT</span><span class="back-tag">API Testing</span><span class="back-tag">Access Control</span><span class="back-tag">Workflow Testing</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-wrap" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="proj-top"><span class="proj-name">AssistMind</span><div class="proj-badges"><span class="proj-badge bw">Web</span></div></div>
+            <div class="proj-type">AI assistant platform</div>
+            <p class="proj-desc">An AI productivity platform with intelligent task recommendations, session management, and personalized user flows for daily work assistance.</p>
+            <div class="flip-hint">Click to see testing details</div>
+          </div>
+          <div class="flip-back">
+            <div class="back-header"><span class="back-name">AssistMind</span><span class="back-close">flip back</span></div>
+            <div class="back-section-label">About the product</div>
+            <div class="back-about">AI-powered assistant web platform helping users manage tasks, get smart recommendations, and streamline daily productivity workflows.</div>
+            <div class="back-section-label">Testing performed</div>
+            <div class="back-tests"><span class="back-tag">Functional</span><span class="back-tag">Regression</span><span class="back-tag">Cross-browser</span><span class="back-tag">UI/UX Testing</span><span class="back-tag">Defect Management</span><span class="back-tag">Session Testing</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-wrap" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="proj-top"><span class="proj-name">Epictal</span><div class="proj-badges"><span class="proj-badge bm">Mobile</span></div></div>
+            <div class="proj-type">Healthcare mobile app</div>
+            <p class="proj-desc">A mobile healthcare application for managing patient data, medication schedules, and medical user flows on Android and iOS devices.</p>
+            <div class="flip-hint">Click to see testing details</div>
+          </div>
+          <div class="flip-back">
+            <div class="back-header"><span class="back-name">Epictal</span><span class="back-close">flip back</span></div>
+            <div class="back-section-label">About the product</div>
+            <div class="back-about">Healthcare mobile app handling patient records, medication management, and clinical user flows across Android and iOS platforms.</div>
+            <div class="back-section-label">Testing performed</div>
+            <div class="back-tests"><span class="back-tag">Functional</span><span class="back-tag">Exploratory</span><span class="back-tag">Cross-device</span><span class="back-tag">Form Validation</span><span class="back-tag">Android</span><span class="back-tag">iOS</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-wrap" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="proj-top"><span class="proj-name">Genera</span><div class="proj-badges"><span class="proj-badge bw">Web</span></div></div>
+            <div class="proj-type">Content generation platform</div>
+            <p class="proj-desc">A web platform powered by AI to generate written content, verify output accuracy, and manage content creation end-to-end per sprint.</p>
+            <div class="flip-hint">Click to see testing details</div>
+          </div>
+          <div class="flip-back">
+            <div class="back-header"><span class="back-name">Genera</span><span class="back-close">flip back</span></div>
+            <div class="back-section-label">About the product</div>
+            <div class="back-about">AI-powered web platform enabling users to generate, edit, and manage content at scale with quality controls and workflow integration.</div>
+            <div class="back-section-label">Testing performed</div>
+            <div class="back-tests"><span class="back-tag">Functional</span><span class="back-tag">API Testing</span><span class="back-tag">Postman</span><span class="back-tag">Regression</span><span class="back-tag">Output Accuracy</span><span class="back-tag">E2E Testing</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-wrap" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="proj-top"><span class="proj-name">Melba Bistro</span><div class="proj-badges"><span class="proj-badge bw">Web</span></div></div>
+            <div class="proj-type">Restaurant management platform</div>
+            <p class="proj-desc">A web platform for restaurant management covering menu setup, online ordering, table reservations, and payment processing flows.</p>
+            <div class="flip-hint">Click to see testing details</div>
+          </div>
+          <div class="flip-back">
+            <div class="back-header"><span class="back-name">Melba Bistro</span><span class="back-close">flip back</span></div>
+            <div class="back-section-label">About the product</div>
+            <div class="back-about">Full-featured restaurant management web app covering digital menus, online ordering, reservations, and payment gateway integrations.</div>
+            <div class="back-section-label">Testing performed</div>
+            <div class="back-tests"><span class="back-tag">Functional</span><span class="back-tag">UAT</span><span class="back-tag">Cross-browser</span><span class="back-tag">Payment Flows</span><span class="back-tag">Regression</span><span class="back-tag">E2E</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-wrap" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="proj-top"><span class="proj-name">Klavis AI Integration</span><div class="proj-badges"><span class="proj-badge bw">Web</span></div></div>
+            <div class="proj-type">AI integration platform</div>
+            <p class="proj-desc">A web platform integrating third-party AI services via REST APIs, with automation workflows and real-time data processing pipelines.</p>
+            <div class="flip-hint">Click to see testing details</div>
+          </div>
+          <div class="flip-back">
+            <div class="back-header"><span class="back-name">Klavis AI</span><span class="back-close">flip back</span></div>
+            <div class="back-section-label">About the product</div>
+            <div class="back-about">Platform connecting and managing AI service integrations with REST APIs, enabling automated workflows and real-time data pipelines.</div>
+            <div class="back-section-label">Testing performed</div>
+            <div class="back-tests"><span class="back-tag">API Testing</span><span class="back-tag">Postman</span><span class="back-tag">Regression</span><span class="back-tag">Integration</span><span class="back-tag">Error Handling</span><span class="back-tag">Smoke</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-wrap" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="proj-top"><span class="proj-name">Noogat</span><div class="proj-badges"><span class="proj-badge be">Extension</span></div></div>
+            <div class="proj-type">Microsoft Word extension</div>
+            <p class="proj-desc">A Microsoft Word add-in extending document editing with custom features, compatible across Office 365, 2019, and 2016 environments.</p>
+            <div class="flip-hint">Click to see testing details</div>
+          </div>
+          <div class="flip-back">
+            <div class="back-header"><span class="back-name">Noogat</span><span class="back-close">flip back</span></div>
+            <div class="back-section-label">About the product</div>
+            <div class="back-about">A Microsoft Word add-in that extends document editing capabilities with custom workflows, compatible with Office 365, 2019, and 2016.</div>
+            <div class="back-section-label">Testing performed</div>
+            <div class="back-tests"><span class="back-tag">Functional</span><span class="back-tag">Compatibility</span><span class="back-tag">Office 365</span><span class="back-tag">Office 2019</span><span class="back-tag">Office 2016</span><span class="back-tag">Regression</span><span class="back-tag">Edge Cases</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-wrap" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="proj-top"><span class="proj-name">Aqua.Adobe.com</span><div class="proj-badges"><span class="proj-badge bm">iOS</span></div></div>
+            <div class="proj-type">Adobe iOS application</div>
+            <p class="proj-desc">An Adobe iOS mobile application offering creative tools and asset management, tested for Apple HIG compliance and platform-specific behavior.</p>
+            <div class="flip-hint">Click to see testing details</div>
+          </div>
+          <div class="flip-back">
+            <div class="back-header"><span class="back-name">Aqua.Adobe</span><span class="back-close">flip back</span></div>
+            <div class="back-section-label">About the product</div>
+            <div class="back-about">Adobe iOS application providing creative asset management and editing tools, designed to meet Apple's Human Interface Guidelines.</div>
+            <div class="back-section-label">Testing performed</div>
+            <div class="back-tests"><span class="back-tag">iOS Testing</span><span class="back-tag">HIG Compliance</span><span class="back-tag">Gesture Testing</span><span class="back-tag">Cross-device</span><span class="back-tag">Exploratory</span><span class="back-tag">Regression</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-wrap" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="proj-top"><span class="proj-name">Evently</span><div class="proj-badges"><span class="proj-badge bw">Web</span><span class="proj-badge bm">Mobile</span></div></div>
+            <div class="proj-type">Event management platform</div>
+            <p class="proj-desc">A full-featured event management platform handling event creation, ticketing, attendee check-in, push notifications, and vendor coordination.</p>
+            <div class="flip-hint">Click to see testing details</div>
+          </div>
+          <div class="flip-back">
+            <div class="back-header"><span class="back-name">Evently</span><span class="back-close">flip back</span></div>
+            <div class="back-section-label">About the product</div>
+            <div class="back-about">End-to-end event management platform for organizers and attendees — covering ticketing, check-in, vendor management, and mobile notifications.</div>
+            <div class="back-section-label">Testing performed</div>
+            <div class="back-tests"><span class="back-tag">E2E Testing</span><span class="back-tag">Regression</span><span class="back-tag">Push Notifications</span><span class="back-tag">Cross-platform</span><span class="back-tag">UAT</span><span class="back-tag">Functional</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-wrap" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="proj-top"><span class="proj-name">SocialSearch</span><div class="proj-badges"><span class="proj-badge bw">Web</span></div></div>
+            <div class="proj-type">Social search & discovery platform</div>
+            <p class="proj-desc">A web discovery platform with social search, filtering, and feed features — load tested to assess performance under high concurrent user traffic.</p>
+            <div class="flip-hint">Click to see testing details</div>
+          </div>
+          <div class="flip-back">
+            <div class="back-header"><span class="back-name">SocialSearch</span><span class="back-close">flip back</span></div>
+            <div class="back-section-label">About the product</div>
+            <div class="back-about">Social discovery web platform enabling users to search, filter, and explore content from other users with dynamic feed and real-time updates.</div>
+            <div class="back-section-label">Testing performed</div>
+            <div class="back-tests"><span class="back-tag">Load Testing</span><span class="back-tag">JMeter</span><span class="back-tag">Functional</span><span class="back-tag">Search Validation</span><span class="back-tag">Filter Testing</span><span class="back-tag">Performance</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-wrap" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="proj-top"><span class="proj-name">Kulu</span><div class="proj-badges"><span class="proj-badge bw">Web</span></div></div>
+            <div class="proj-type">Web application</div>
+            <p class="proj-desc">A web application tested across all core user journeys with structured defect logging in GitLab ensuring regression-free deployments.</p>
+            <div class="flip-hint">Click to see testing details</div>
+          </div>
+          <div class="flip-back">
+            <div class="back-header"><span class="back-name">Kulu</span><span class="back-close">flip back</span></div>
+            <div class="back-section-label">About the product</div>
+            <div class="back-about">Web application with core user management and feature flows, requiring structured manual testing across all critical journeys per release.</div>
+            <div class="back-section-label">Testing performed</div>
+            <div class="back-tests"><span class="back-tag">Manual Testing</span><span class="back-tag">Regression</span><span class="back-tag">GitLab</span><span class="back-tag">Defect Tracking</span><span class="back-tag">Smoke</span><span class="back-tag">Sanity</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-wrap" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="proj-top"><span class="proj-name">Crypto Quest</span><div class="proj-badges"><span class="proj-badge bm">Mobile</span></div></div>
+            <div class="proj-type">Crypto mobile application</div>
+            <p class="proj-desc">A crypto mobile app covering wallet integrations, transaction flows, and security-critical edge cases tested on Android and iOS.</p>
+            <div class="flip-hint">Click to see testing details</div>
+          </div>
+          <div class="flip-back">
+            <div class="back-header"><span class="back-name">Crypto Quest</span><span class="back-close">flip back</span></div>
+            <div class="back-section-label">About the product</div>
+            <div class="back-about">Mobile cryptocurrency application with wallet management, buy/sell transaction flows, and portfolio tracking on Android and iOS.</div>
+            <div class="back-section-label">Testing performed</div>
+            <div class="back-tests"><span class="back-tag">Functional</span><span class="back-tag">Security Testing</span><span class="back-tag">Android</span><span class="back-tag">iOS</span><span class="back-tag">Transaction Flows</span><span class="back-tag">Edge Cases</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-wrap" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="proj-top"><span class="proj-name">ProviderNow</span><div class="proj-badges"><span class="proj-badge bw">Web</span><span class="proj-badge bm">Android</span><span class="proj-badge bm">iOS</span></div></div>
+            <div class="proj-type">AI-powered virtual healthcare</div>
+            <p class="proj-desc">A virtual healthcare hub offering urgent care, mental health, and specialist services with AI-driven provider matching across all platforms.</p>
+            <div class="flip-hint">Click to see testing details</div>
+          </div>
+          <div class="flip-back">
+            <div class="back-header"><span class="back-name">ProviderNow</span><span class="back-close">flip back</span></div>
+            <div class="back-section-label">About the product</div>
+            <div class="back-about">AI-powered healthcare platform providing low-cost virtual care — urgent care, mental health, weight loss, and specialist services across web and mobile.</div>
+            <div class="back-section-label">Testing performed</div>
+            <div class="back-tests"><span class="back-tag">Functional</span><span class="back-tag">Integration</span><span class="back-tag">Cross-platform</span><span class="back-tag">Privacy Testing</span><span class="back-tag">UAT</span><span class="back-tag">Regression</span><span class="back-tag">Form Validation</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-wrap" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="proj-top"><span class="proj-name">Bynfor</span><div class="proj-badges"><span class="proj-badge bw">Web</span><span class="proj-badge bm">Android</span><span class="proj-badge bm">iOS</span></div></div>
+            <div class="proj-type">Data & reporting platform</div>
+            <p class="proj-desc">A data analytics platform with dashboards and reporting modules tested for data integrity and API accuracy across web, Android, and iOS.</p>
+            <div class="flip-hint">Click to see testing details</div>
+          </div>
+          <div class="flip-back">
+            <div class="back-header"><span class="back-name">Bynfor</span><span class="back-close">flip back</span></div>
+            <div class="back-section-label">About the product</div>
+            <div class="back-about">Data-driven analytics platform with real-time reporting dashboards, chart visualizations, and data export capabilities across web and mobile.</div>
+            <div class="back-section-label">Testing performed</div>
+            <div class="back-tests"><span class="back-tag">API Testing</span><span class="back-tag">Postman</span><span class="back-tag">Data Integrity</span><span class="back-tag">Cross-platform</span><span class="back-tag">Regression</span><span class="back-tag">Chart Validation</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-wrap" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="proj-top"><span class="proj-name">Operrwork</span><div class="proj-badges"><span class="proj-badge bw">Web</span><span class="proj-badge bm">Android</span><span class="proj-badge bm">iOS</span></div></div>
+            <div class="proj-type">Workforce management platform</div>
+            <p class="proj-desc">A cloud-based workforce and labor law compliance platform with time tracking, task management, and overtime approval flows across all platforms.</p>
+            <div class="flip-hint">Click to see testing details</div>
+          </div>
+          <div class="flip-back">
+            <div class="back-header"><span class="back-name">Operrwork</span><span class="back-close">flip back</span></div>
+            <div class="back-section-label">About the product</div>
+            <div class="back-about">Cloud-based workforce management built by labor law attorneys — covering time tracking, OT approvals, task boards, and compliance documentation.</div>
+            <div class="back-section-label">Testing performed</div>
+            <div class="back-tests"><span class="back-tag">Functional</span><span class="back-tag">Cross-platform</span><span class="back-tag">Notifications</span><span class="back-tag">Regression</span><span class="back-tag">OT Approval Flow</span><span class="back-tag">Integration</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-wrap" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="proj-top"><span class="proj-name">Cili</span><div class="proj-badges"><span class="proj-badge bw">Web</span></div></div>
+            <div class="proj-type">Web application</div>
+            <p class="proj-desc">A web application tested with a focus on user onboarding reliability, form handling edge cases, and navigation logic through exploratory testing.</p>
+            <div class="flip-hint">Click to see testing details</div>
+          </div>
+          <div class="flip-back">
+            <div class="back-header"><span class="back-name">Cili</span><span class="back-close">flip back</span></div>
+            <div class="back-section-label">About the product</div>
+            <div class="back-about">Web application with user onboarding flows and core feature modules requiring thorough exploratory and regression testing per release cycle.</div>
+            <div class="back-section-label">Testing performed</div>
+            <div class="back-tests"><span class="back-tag">Exploratory</span><span class="back-tag">Regression</span><span class="back-tag">Onboarding Flows</span><span class="back-tag">Form Validation</span><span class="back-tag">Navigation Testing</span><span class="back-tag">Defect Reporting</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ EXPERIENCE ═══════════ -->
+<div class="page" id="page-experience">
+  <div class="wrap">
+    <button class="back-btn" onclick="showPage('home')"><span class="arr">←</span> Back to Home</button>
+    <div class="sec-header">
+      <span class="sec-num">04</span>
+      <div><div class="sec-title">Experience</div><div class="sec-sub">Professional journey &amp; education</div></div>
+      <div class="sec-rule"></div>
+    </div>
+    <p class="exp-intro">From intern to junior engineer — a focused career path building deep expertise in software quality assurance, testing methodologies, and cross-functional collaboration. Click any card to see company details.</p>
+    <div class="exp-flip-grid">
+
+      <!-- Siznam -->
+      <div class="exp-flip-wrap" onclick="this.classList.toggle('flipped')">
+        <div class="exp-flip-inner">
+          <div class="exp-front">
+            <div class="exp-card-icon">🏢</div>
+            <div class="exp-card-role">Junior SQA Engineer</div>
+            <div class="exp-card-company">Siznam &amp; Co., LLC</div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 6px;">
+              <div class="exp-card-period">📍 Austin, Texas (Remote)</div>
+              <div class="exp-card-period">🗓 Jun 2024 – Present</div>
+            </div>
+            <div class="exp-card-desc"><strong style="color:var(--text);font-size:11px;">What they do:</strong> A US-based offshore software company offering Design, Development, SQA, and Digital Marketing for global clients — building web apps, mobile platforms, and digital products at scale.</div>
+            <span class="exp-card-status" style="margin-top:auto;">Current role</span>
+            <div class="exp-flip-hint" style="margin-top:8px;">Click to see what I did here</div>
+          </div>
+          <div class="exp-back">
+            <div class="exp-back-header"><span class="exp-back-name">What I learned &amp; did</span><span class="exp-back-close">flip back</span></div>
+            <div class="exp-back-label" style="margin-top:4px;">Key contributions</div>
+            <div class="exp-back-desc">
+              ▸ Performed manual testing across 12+ client products (web, mobile, API)<br>
+              ▸ Designed and executed test cases &amp; plans following SDLC/STLC<br>
+              ▸ Logged defects in GitLab with reproduction steps, severity &amp; priority<br>
+              ▸ Conducted functional, smoke, regression, integration &amp; UAT testing<br>
+              ▸ Performed REST API testing using Postman<br>
+              ▸ Supported test automation using Cypress with JavaScript
+            </div>
+            <div class="exp-back-label">What I gained</div>
+            <div class="exp-back-desc">Deep exposure to Agile workflows, multi-client project management, cross-platform QA, and professional defect lifecycle handling.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SeeBiz -->
+      <div class="exp-flip-wrap" onclick="this.classList.toggle('flipped')">
+        <div class="exp-flip-inner">
+          <div class="exp-front">
+            <div class="exp-card-icon">🏗️</div>
+            <div class="exp-card-role">SQA Intern</div>
+            <div class="exp-card-company">SeeBiz Pvt Ltd.</div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 6px;">
+              <div class="exp-card-period">📍 Lahore, Pakistan</div>
+              <div class="exp-card-period">🗓 Oct 2023 – Jun 2024</div>
+            </div>
+            <div class="exp-card-desc"><strong style="color:var(--text);font-size:11px;">What they do:</strong> A Lahore-based SaaS company with 70+ team members delivering high-quality software products — combining development, design, marketing, and QA under one roof.</div>
+            <div class="exp-flip-hint" style="margin-top:auto;">Click to see what I did here</div>
+          </div>
+          <div class="exp-back">
+            <div class="exp-back-header"><span class="exp-back-name">What I learned &amp; did</span><span class="exp-back-close">flip back</span></div>
+            <div class="exp-back-label" style="margin-top:4px;">Key contributions</div>
+            <div class="exp-back-desc">
+              ▸ Analyzed requirements and wrote comprehensive test plans &amp; test cases<br>
+              ▸ Conducted functional, regression, cross-browser &amp; cross-device testing<br>
+              ▸ Identified bugs and collaborated with developers to resolve them<br>
+              ▸ Tested UI/UX and monitored production issues &amp; anomalies<br>
+              ▸ Managed full defect lifecycle from discovery to closure<br>
+              ▸ Maintained thorough test reports and defect documentation
+            </div>
+            <div class="exp-back-label">What I gained</div>
+            <div class="exp-back-desc">Built a solid foundation in structured test execution, professional bug reporting, and real-world QA collaboration on SaaS products.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Freelancing -->
+      <div class="exp-flip-wrap" onclick="this.classList.toggle('flipped')">
+        <div class="exp-flip-inner">
+          <div class="exp-front">
+            <div class="exp-card-icon">💼</div>
+            <div class="exp-card-role">Freelance SQA Engineer</div>
+            <div class="exp-card-company">Upwork · Independent</div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 6px;">
+              <div class="exp-card-period">📍 Remote — Worldwide</div>
+              <div class="exp-card-period">🗓 Ongoing</div>
+            </div>
+            <div class="exp-card-desc"><strong style="color:var(--text);font-size:11px;">What I do:</strong> Providing freelance QA &amp; automation services to global clients on Upwork — from manual testing and bug reporting to Cypress automation scripts and API validation.</div>
+            <div class="exp-flip-hint" style="margin-top:auto;">Click to see services &amp; details</div>
+          </div>
+          <div class="exp-back">
+            <div class="exp-back-header"><span class="exp-back-name">Services &amp; automation</span><span class="exp-back-close">flip back</span></div>
+            <div class="exp-back-label" style="margin-top:4px;">What I offer</div>
+            <div class="exp-back-desc">
+              ▸ End-to-end manual testing for web &amp; mobile apps<br>
+              ▸ Test automation using Cypress (JavaScript) for regression suites<br>
+              ▸ API testing &amp; validation with Postman<br>
+              ▸ Cross-browser &amp; cross-device compatibility testing<br>
+              ▸ Bug reporting with detailed reproduction steps<br>
+              ▸ Test case design, test plans &amp; QA documentation
+            </div>
+            <div class="exp-back-label">Upwork Profile</div>
+            <div class="exp-back-val"><a href="https://www.upwork.com/freelancers/~0130f3d2f8c202a87f" target="_blank">View my Upwork profile →</a></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="edu-section">
+      <div class="sec-header" style="margin-top:1rem;">
+        <span class="sec-num">05</span>
+        <div><div class="sec-title">Education</div><div class="sec-sub">Academic background</div></div>
+        <div class="sec-rule"></div>
+      </div>
+      <div class="edu-card">
+        <div>
+          <div class="edu-deg">Bachelor of Science in Software Engineering</div>
+          <div class="edu-uni">COMSATS University Islamabad, Vehari Campus</div>
+        </div>
+        <div class="edu-date">Feb 2017 – Feb 2021</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ CONTACT ═══════════ -->
+<div class="page" id="page-contact">
+  <div class="wrap">
+    <button class="back-btn" onclick="showPage('home')"><span class="arr">←</span> Back to Home</button>
+    <div class="sec-header">
+      <span class="sec-num">06</span>
+      <div><div class="sec-title">Contact</div><div class="sec-sub">Get in touch — I'd love to hear from you</div></div>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="contact-layout">
+      <div class="contact-info">
+        <div class="contact-headline">Let's build something <span class="gold">great.</span></div>
+        <p class="contact-sub">Whether you have a job opportunity, a freelance QA project, or just want to talk software quality — my inbox is always open. I typically respond within 24 hours.</p>
+        <div class="contact-details">
+          <div class="contact-detail-item">
+            <span class="contact-detail-label">Email</span>
+            <span class="contact-detail-val"><a href="mailto:haseebakram97@gmail.com">haseebakram97@gmail.com</a></span>
+          </div>
+          <div class="contact-detail-item">
+            <span class="contact-detail-label">Phone</span>
+            <span class="contact-detail-val">03017203414</span>
+          </div>
+          <div class="contact-detail-item">
+            <span class="contact-detail-label">Location</span>
+            <span class="contact-detail-val">Lahore, Punjab, Pakistan</span>
+          </div>
+          <div class="contact-detail-item">
+            <span class="contact-detail-label">Response time</span>
+            <span class="contact-detail-val">Within 24 hours</span>
+          </div>
+        </div>
+        <div class="social-links">
+          <a class="social-link" href="https://www.linkedin.com/in/hafiz-haseeb-akram-144087175" target="_blank">LinkedIn</a>
+          <a class="social-link" href="https://github.com/Haseeb-Akram-SQA" target="_blank">GitHub</a>
+        </div>
+      </div>
+      <div>
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input class="form-input" type="text" placeholder="John Smith" required id="fname">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input class="form-input" type="email" placeholder="john@company.com" required id="femail">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Subject</label>
+            <select class="form-select" id="fsubject" required>
+              <option value="" disabled selected>Select a topic</option>
+              <option value="Job Opportunity">Job Opportunity</option>
+              <option value="Freelance QA Project">Freelance QA Project</option>
+              <option value="Collaboration">Collaboration</option>
+              <option value="General Enquiry">General Enquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-textarea" placeholder="Tell me about your project or opportunity..." required id="fmessage"></textarea>
+          </div>
+          <div class="form-success" id="formSuccess">✓ &nbsp; Message sent! I'll get back to you within 24 hours.</div>
+          <button type="submit" class="btn-submit" id="submitBtn">Send Message →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>&copy; 2026 &nbsp;·&nbsp; Hafiz Haseeb Akram &nbsp;·&nbsp; SQA Engineer &nbsp;·&nbsp; Lahore, Pakistan</footer>
+
+<canvas id="heroCanvas" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0.55;"></canvas>
+
+<script>
+/* ── Particle field ── */
+(function(){
+  const canvas = document.getElementById('heroCanvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+  const COLORS = ['rgba(240,165,0,', 'rgba(255,209,102,', 'rgba(168,216,234,', 'rgba(255,140,66,'];
+
+  function resize(){
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+
+  function Particle(){
+    this.x = Math.random() * W;
+    this.y = Math.random() * H;
+    this.r = Math.random() * 1.2 + 0.3;
+    this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+    this.alpha = Math.random() * 0.5 + 0.1;
+    this.vx = (Math.random() - 0.5) * 0.18;
+    this.vy = (Math.random() - 0.5) * 0.18;
+    this.life = Math.random() * 200 + 100;
+    this.age = 0;
+    this.pulse = Math.random() * Math.PI * 2;
+  }
+
+  Particle.prototype.draw = function(){
+    this.pulse += 0.02;
+    const a = this.alpha * (0.7 + 0.3 * Math.sin(this.pulse));
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+    ctx.fillStyle = this.color + a + ')';
+    ctx.fill();
+  };
+
+  Particle.prototype.update = function(){
+    this.x += this.vx;
+    this.y += this.vy;
+    this.age++;
+    if(this.x < 0) this.x = W;
+    if(this.x > W) this.x = 0;
+    if(this.y < 0) this.y = H;
+    if(this.y > H) this.y = 0;
+  };
+
+  function init(){
+    resize();
+    particles = [];
+    const count = Math.min(90, Math.floor((W * H) / 14000));
+    for(let i = 0; i < count; i++) particles.push(new Particle());
+  }
+
+  /* draw connecting lines between close particles */
+  function drawLines(){
+    for(let i = 0; i < particles.length; i++){
+      for(let j = i + 1; j < particles.length; j++){
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        if(dist < 120){
+          const a = (1 - dist / 120) * 0.12;
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = `rgba(240,165,0,${a})`;
+          ctx.lineWidth = 0.4;
+          ctx.stroke();
+        }
+      }
+    }
+  }
+
+  function loop(){
+    ctx.clearRect(0, 0, W, H);
+    drawLines();
+    particles.forEach(p => { p.update(); p.draw(); });
+    requestAnimationFrame(loop);
+  }
+
+  window.addEventListener('resize', init);
+  init();
+  loop();
+})();
+
+/* ── Page switching ── */
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  const navEl = document.getElementById('nav-' + id);
+  if (navEl) navEl.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  /* trigger proficiency bars when skills page opens */
+  if(id === 'skills'){
+    setTimeout(() => animateBars(), 300);
+  }
+}
+
+/* ── Proficiency bars ── */
+function animateBars(){
+  const fills = document.querySelectorAll('.prof-fill');
+  fills.forEach(fill => {
+    const w = fill.style.width || fill.getAttribute('style').match(/width:([^;]+)/)?.[1] || '0%';
+    fill.style.setProperty('--target-w', w);
+  });
+  const container = document.querySelector('.skills-proficiency');
+  if(container) container.classList.add('skills-bars-animated');
+}
+
+/* ── Typewriter effect on hero h1 ── */
+(function(){
+  function waitForPage(){
+    const h1 = document.querySelector('#page-home h1');
+    if(!h1) return;
+    /* subtle cursor blink after hero loads */
+    setTimeout(() => {
+      const cursor = document.createElement('span');
+      cursor.style.cssText = 'display:inline-block;width:3px;height:0.75em;background:var(--gold);margin-left:6px;vertical-align:middle;animation:cursorBlink 1s step-end infinite;border-radius:1px;';
+      h1.appendChild(cursor);
+      const style = document.createElement('style');
+      style.textContent = '@keyframes cursorBlink{0%,100%{opacity:1;}50%{opacity:0;}}';
+      document.head.appendChild(style);
+    }, 1200);
+  }
+  window.addEventListener('DOMContentLoaded', waitForPage);
+})();
+
+/* ── Stagger inner page elements on reveal ── */
+function staggerReveal(pageId){
+  const page = document.getElementById('page-' + pageId);
+  if(!page) return;
+  const items = page.querySelectorAll('.flip-wrap, .skill-flip-wrap, .exp-flip-wrap, .exp-row, .value-row, .stat-cell, .about-tools, .prof-item, .contact-detail-item');
+  items.forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(16px)';
+    el.style.transition = `opacity .4s ${i * 0.04}s ease, transform .4s ${i * 0.04}s ease`;
+    setTimeout(() => {
+      el.style.opacity = '1';
+      el.style.transform = 'translateY(0)';
+    }, 80 + i * 40);
+  });
+}
+
+/* override showPage to include stagger */
+const _origShowPage = showPage;
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  const navEl = document.getElementById('nav-' + id);
+  if(navEl) navEl.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  staggerReveal(id);
+  if(id === 'skills') setTimeout(() => animateBars(), 350);
+}
+
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  const success = document.getElementById('formSuccess');
+  const name = document.getElementById('fname').value;
+  const email = document.getElementById('femail').value;
+  const subject = document.getElementById('fsubject').value;
+  const message = document.getElementById('fmessage').value;
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+  const mailto = `mailto:haseebakram97@gmail.com?subject=${encodeURIComponent(subject + ' — from ' + name)}&body=${encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + message)}`;
+  window.location.href = mailto;
+  setTimeout(() => {
+    success.classList.add('show');
+    btn.textContent = 'Message Sent ✓';
+    setTimeout(() => {
+      btn.disabled = false;
+      btn.textContent = 'Send Message →';
+      success.classList.remove('show');
+      document.getElementById('contactForm').reset();
+    }, 4000);
+  }, 1000);
+});
+</script>
+</body>
+</html>
